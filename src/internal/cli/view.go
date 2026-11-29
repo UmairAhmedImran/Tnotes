@@ -4,12 +4,10 @@ Copyright © 2025 NAME HERE <EMAIL ADDRESS>
 package cli
 
 import (
-	"fmt"
-
 	"tnotes/internal/service"
-	"tnotes/internal/tui"
+	_ "tnotes/internal/tui"
 
-	tea "github.com/charmbracelet/bubbletea"
+	_ "github.com/charmbracelet/bubbletea"
 	"github.com/spf13/cobra"
 )
 
@@ -22,21 +20,21 @@ var viewCmd = &cobra.Command{
 	Long: `View the notes on the current project/directory or view
 them globally in the termnal.`,
 	Run: func(cmd *cobra.Command, args []string) {
-		if notesTitle == "" {
-
-			model, err := tui.BaseScreen()
-
-			if err != nil {
-				fmt.Println("Could not initialized Bubble tea model", err)
-			}
-
-			p := tea.NewProgram(model, tea.WithAltScreen()) // , tui.Model
-			if _, err := p.Run(); err != nil {
-				fmt.Printf("Error running TUI: %v\n", err)
-			}
-		} else {
-			service.ViewCommand(notesTitle)
-		}
+		// if notesTitle == "" {
+		//
+		// 	model, err := tui.BaseScreen()
+		//
+		// 	if err != nil {
+		// 		fmt.Println("Could not initialized Bubble tea model", err)
+		// 	}
+		//
+		// 	p := tea.NewProgram(model, tea.WithAltScreen()) // , tui.Model
+		// 	if _, err := p.Run(); err != nil {
+		// 		fmt.Printf("Error running TUI: %v\n", err)
+		// 	}
+		// } else {
+		service.ViewCommand(notesTitle)
+		// }
 	},
 }
 

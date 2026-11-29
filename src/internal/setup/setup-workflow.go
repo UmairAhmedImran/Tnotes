@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"log/slog"
 	"os"
+	"tnotes/internal/config"
 	"tnotes/internal/db"
-	"tnotes/internal/service"
 
 	"github.com/pressly/goose/v3"
 )
@@ -41,14 +41,14 @@ func SetupDBLayer() {
 }
 
 func CreateConfigFile() error {
-	conFile, err := os.Create(service.ConfigFile)
+	conFile, err := os.Create(config.ConfigFile)
 	if err != nil {
 		slog.Error("[CONFIG] Error creating the config file", "error", err)
 	}
 	defer conFile.Close()
 
 	encoder := json.NewEncoder(conFile)
-	err = encoder.Encode(service.BasicConfData)
+	err = encoder.Encode(config.BasicConfData)
 
 	if err != nil {
 		slog.Error("[CONFIG] Error encoding JSON: ", "error", err)
@@ -60,8 +60,8 @@ func CreateConfigFile() error {
 }
 
 func CheckandCreateDirectory() {
-	if _, err := os.Stat(service.NotesDir); os.IsNotExist(err) {
-		os.Mkdir(service.NotesDir, os.ModePerm)
+	if _, err := os.Stat(config.NotesDir); os.IsNotExist(err) {
+		os.Mkdir(config.NotesDir, os.ModePerm)
 
 	} else {
 		slog.Info("[DIR] Notes Directory already exists.")
@@ -86,18 +86,18 @@ func CallInit() error {
 }
 
 func CheckInit() error {
-	if _, err := os.Stat(service.NotesDir); os.IsNotExist(err) {
+	if _, err := os.Stat(config.NotesDir); os.IsNotExist(err) {
 		slog.Info("[CHECK INIT] Tnotes not Initialized. Please run `tnotes init` first.")
 		os.Exit(1)
 	}
 
-	if _, err := os.Stat(service.ConfigFile); os.IsNotExist(err) {
+	if _, err := os.Stat(config.ConfigFile); os.IsNotExist(err) {
 		slog.Info("[CHECK INIT] Config file does not exists creating basic config file")
 		// going to add two options here to re init or to create a new config?
 		CreateConfigFile()
 	}
 
-	if _, err := os.Stat(service.BasicConfData.DbFile); os.IsNotExist(err) {
+	if _, err := os.Stat(config.BasicConfData.DbFile); os.IsNotExist(err) {
 		slog.Info("[CHECK INIT] DB file does not exists creating new DB file")
 		// going to add two options here to re init or to create a new db?
 		SetupDBLayer()
