@@ -1,5 +1,7 @@
 package service
 
+import "tnotes/internal/utils"
+
 func ViewCommand(title ...string) error {
 
 	// CheckInit()
@@ -31,5 +33,6 @@ func ViewCommand(title ...string) error {
 	// } else {
 	// 	utils.ShowingError.Println("Error too many arguments")
 	// }
+	utils.CheckInit()
 	return nil
 }

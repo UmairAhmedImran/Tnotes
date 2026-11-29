@@ -25,7 +25,7 @@ func GetApp() (*App, error) {
 
 	app = &App{}
 	app, err = app.New()
-	setup.SetupWorkflow()
+	setup.SetupDBLayer()
 
 	return app, err
 }
